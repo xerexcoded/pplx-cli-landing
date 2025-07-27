@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# pplx-cli Landing Page
+
+A beautiful, developer-friendly landing page for pplx-cli built with Next.js 14, showcasing the powerful RAG (Retrieval Augmented Generation) capabilities of the CLI tool.
+
+## Features
+
+- **Modern Stack**: Built with Next.js 14, TypeScript, and Tailwind CSS
+- **Developer-Friendly Design**: Light color palette optimized for developers
+- **Custom Typography**: PT Sans Narrow for headings, Inter for body text
+- **Static Export**: Optimized for GitHub Pages deployment
+- **Responsive Design**: Mobile-first approach with smooth animations
+- **Performance Optimized**: Static site generation with excellent Core Web Vitals
 
 ## Getting Started
 
-First, run the development server:
+### Development
 
 ```bash
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Build for production
+npm run build
+
+# Deploy to GitHub Pages
+npm run deploy
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the site in development.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Deployment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The site is configured for automatic deployment to GitHub Pages via GitHub Actions. Simply push to the `main` branch and the site will be built and deployed automatically.
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/                 # Next.js app directory
+├── components/          # React components
+│   ├── ui/             # Reusable UI components
+│   └── sections/       # Page sections
+├── data/               # Site configuration and data
+├── hooks/              # Custom React hooks
+├── lib/                # Utility functions
+└── styles/             # Additional styles
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Technology Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Framework**: Next.js 14 with App Router
+- **Styling**: Tailwind CSS v4
+- **Typography**: PT Sans Narrow, Inter, JetBrains Mono
+- **Icons**: Lucide React
+- **Animations**: Framer Motion
+- **Deployment**: GitHub Pages with GitHub Actions
 
-## Deploy on Vercel
+## Configuration
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The site configuration is managed in `src/data/site-config.ts`. Update this file to customize:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Site title and description
+- GitHub repository URL
+- Author information
+- Navigation items
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test the build with `npm run build`
+5. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License.
