@@ -1,6 +1,6 @@
 export const siteConfig = {
   title: "pplx-cli",
-  description: "A multi-provider AI CLI for Perplexity, NVIDIA NIM, OpenRouter, and fast local RAG.",
+  description: "A multi-provider AI CLI for local RAG, Markdown knowledge graphs, and the models you choose.",
   url: "https://xerexcoded.github.io/pplx-cli-landing",
   githubUrl: "https://github.com/xerexcoded/pplx-cli",
   author: {
@@ -11,6 +11,7 @@ export const siteConfig = {
 
 export const navItems = [
   { label: "Providers", href: "#providers" },
+  { label: "LLM Wiki", href: "#wiki" },
   { label: "Local RAG", href: "#rag" },
   { label: "Quickstart", href: "#quickstart" },
   { label: "GitHub", href: "https://github.com/xerexcoded/pplx-cli", external: true }

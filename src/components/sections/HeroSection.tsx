@@ -87,7 +87,7 @@ export function HeroSection() {
             className="mt-10 flex items-center gap-3 font-mono text-xs text-[#8d908a]"
           >
             <span className="h-px w-8 bg-[#6d706b]" />
-            Perplexity&nbsp; / &nbsp;NVIDIA NIM&nbsp; / &nbsp;OpenRouter
+            Multi-provider chat&nbsp; / &nbsp;local RAG&nbsp; / &nbsp;LLM wiki
           </motion.div>
         </div>
 
@@ -135,7 +135,7 @@ export function HeroSection() {
             <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-white/10 px-5 py-4 font-mono text-[10px] uppercase tracking-[0.14em] text-[#858a83] sm:px-7">
               <span>chat / hosted</span>
               <span>rag / local</span>
-              <span>history / portable</span>
+              <span>wiki / visual</span>
             </div>
           </div>
           <div className="absolute -bottom-5 -left-5 hidden border border-[#b7ff55]/40 bg-[#101216] px-4 py-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#b7ff55] sm:block">

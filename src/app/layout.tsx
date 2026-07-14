@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   title: siteConfig.title,
   description: siteConfig.description,
   authors: [{ name: siteConfig.author.name }],
-  keywords: ["CLI", "Perplexity", "NVIDIA NIM", "OpenRouter", "RAG", "command-line", "search", "AI"],
+  keywords: ["CLI", "Perplexity", "NVIDIA NIM", "OpenRouter", "RAG", "knowledge graph", "LLM wiki", "Markdown", "AI"],
   openGraph: {
     title: siteConfig.title,
     description: siteConfig.description,

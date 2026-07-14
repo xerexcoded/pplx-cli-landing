@@ -9,6 +9,7 @@ const commands = [
   { number: '01', label: 'Install the CLI', command: 'pip install pplx-cli' },
   { number: '02', label: 'Choose a default provider', command: 'perplexity setup --provider openrouter' },
   { number: '03', label: 'Ask, then search locally', command: 'perplexity rag "what did we decide about retries?"' },
+  { number: '04', label: 'Map your LLM wiki', command: 'perplexity knowledge-graph --dir ~/my-vault' },
 ];
 
 export function QuickStartSection() {
@@ -25,10 +26,10 @@ export function QuickStartSection() {
           className="flex flex-col justify-between gap-7 border-b border-[#161814]/20 pb-12 lg:flex-row lg:items-end lg:pb-16"
         >
           <div>
-            <p className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#63655f]">03 / quickstart</p>
-            <h2 className="mt-7 max-w-3xl font-heading text-[clamp(3.25rem,6.2vw,6.25rem)] font-bold leading-[0.82] tracking-[-0.06em]">Three commands. Then make it yours.</h2>
+            <p className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#63655f]">04 / quickstart</p>
+            <h2 className="mt-7 max-w-3xl font-heading text-[clamp(3.25rem,6.2vw,6.25rem)] font-bold leading-[0.82] tracking-[-0.06em]">Four commands. Then make it yours.</h2>
           </div>
-          <p className="max-w-sm text-base leading-7 text-[#5b5e57]">Set a default once. Override it per request whenever a different model is the better tool for the job.</p>
+          <p className="max-w-sm text-base leading-7 text-[#5b5e57]">Set a default once. Search locally, then make the connections in your Markdown wiki visible.</p>
         </motion.div>
 
         <div className="grid min-w-0 border-b border-[#161814]/20 lg:grid-cols-[0.88fr_1.12fr]">

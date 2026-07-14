@@ -79,6 +79,41 @@ body {
   );
 }
 
+.wiki-halo {
+  background: rgba(183, 255, 85, 0.42);
+  filter: blur(90px);
+}
+
+.wiki-canvas {
+  background-color: #121411;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+.wiki-link {
+  fill: none;
+  stroke: rgba(183, 255, 85, 0.64);
+  stroke-dasharray: 5 8;
+  stroke-width: 1.4;
+  animation: wikiFlow 8s linear infinite;
+}
+
+.wiki-link-alert {
+  stroke: rgba(255, 107, 85, 0.8);
+}
+
+.wiki-link-muted {
+  stroke: rgba(255, 255, 255, 0.28);
+}
+
+@keyframes wikiFlow {
+  to {
+    stroke-dashoffset: -104;
+  }
+}
+
 /* Typography utilities */
 .heading {
   font-family: var(--font-heading);
