@@ -1,100 +1,147 @@
 'use client';
 
-import React from 'react';
-import { Github, ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowDownRight, Github, Terminal } from 'lucide-react';
 import { CopyButton } from '@/components/ui/CopyButton';
 import { siteConfig } from '@/data/site-config';
 
+const installCommand = 'pip install pplx-cli';
+
 export function HeroSection() {
-  const installCommand = 'pip install pplx-cli';
-
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Animated gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 animate-gradient-shift">
-        <div className="absolute inset-0 bg-gradient-to-t from-white/20 to-transparent" />
-      </div>
-      
-      {/* Floating elements for visual interest */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-blue-200/20 rounded-full blur-3xl animate-float-slow" />
-        <div className="absolute top-3/4 right-1/4 w-96 h-96 bg-indigo-200/20 rounded-full blur-3xl animate-float-slower" />
-        <div className="absolute bottom-1/4 left-1/3 w-48 h-48 bg-purple-200/20 rounded-full blur-3xl animate-float" />
-      </div>
+    <section className="relative isolate overflow-hidden bg-[#08090d] text-[#f7f3eb]">
+      <div className="hero-grid absolute inset-0 -z-10 opacity-70" />
+      <div className="hero-glow hero-glow-left absolute -left-48 top-12 -z-10 h-[34rem] w-[34rem] rounded-full blur-3xl" />
+      <div className="hero-glow hero-glow-right absolute -right-32 bottom-0 -z-10 h-[30rem] w-[30rem] rounded-full blur-3xl" />
 
-      <div className="relative z-10 container mx-auto px-4 text-center">
-        <div className="max-w-4xl mx-auto">
-          {/* Main title with PT Sans Narrow */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-gray-900 mb-6 animate-slide-up leading-tight">
-            {siteConfig.title}
-          </h1>
-          
-          {/* Subtitle */}
-          <p className="text-lg sm:text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed animate-slide-up animation-delay-200 px-4 sm:px-0">
-            {siteConfig.description}
-          </p>
+      <div className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-[1440px] items-center gap-12 px-5 pb-14 pt-28 sm:px-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(28rem,1.08fr)] lg:px-12 xl:px-16">
+        <div className="max-w-2xl">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: 'easeOut' }}
+            className="mb-8 flex items-center gap-3 text-[0.69rem] font-semibold uppercase tracking-[0.2em] text-[#b7ff55]"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#b7ff55] opacity-70" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#b7ff55]" />
+            </span>
+            Multi-provider AI CLI
+          </motion.div>
 
-          {/* Installation command with copy button */}
-          <div className="mb-12 animate-slide-up animation-delay-400 px-4 sm:px-0">
-            <div className="inline-flex items-center bg-white/80 backdrop-blur-sm border border-gray-200 rounded-lg p-3 sm:p-4 shadow-lg hover:shadow-xl transition-all duration-300 group max-w-full">
-              <div className="flex items-center space-x-2 sm:space-x-3 min-w-0">
-                <div className="flex items-center space-x-2 min-w-0">
-                  <span className="text-gray-500 font-mono text-sm flex-shrink-0">$</span>
-                  <code className="font-mono text-gray-800 text-base sm:text-lg font-medium truncate">
-                    {installCommand}
-                  </code>
-                </div>
-                <CopyButton 
-                  text={installCommand}
-                  className="opacity-70 group-hover:opacity-100 transition-opacity flex-shrink-0"
-                  size="md"
-                  variant="ghost"
-                />
-              </div>
-            </div>
-          </div>
+          <motion.h1
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.06, ease: 'easeOut' }}
+            className="font-heading text-[clamp(4.5rem,11vw,9rem)] font-bold leading-[0.74] tracking-[-0.065em] text-[#f7f3eb]"
+          >
+            pplx-cli
+          </motion.h1>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-slide-up animation-delay-600 px-4 sm:px-0">
-            <button
-              onClick={() => scrollToSection('features')}
-              className="btn btn-primary text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 group hover:scale-105 transition-all duration-300 w-full sm:w-auto min-w-[200px]"
+          <motion.p
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.15, ease: 'easeOut' }}
+            className="mt-8 max-w-xl text-[clamp(1.65rem,3.2vw,3.15rem)] font-semibold leading-[1.04] tracking-[-0.055em] text-[#d8d4cc]"
+          >
+            One command surface for the models and knowledge you already use.
+          </motion.p>
+
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.23, ease: 'easeOut' }}
+            className="mt-6 max-w-lg text-base leading-7 text-[#979995] sm:text-lg"
+          >
+            Choose Perplexity, NVIDIA NIM, or OpenRouter for chat. Keep your RAG knowledge base fast, local, and under your control.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.31, ease: 'easeOut' }}
+            className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center"
+          >
+            <a
+              href="#providers"
+              className="group inline-flex min-h-12 items-center justify-center gap-3 bg-[#b7ff55] px-5 text-sm font-bold text-[#10120d] transition-transform duration-200 hover:-translate-y-1"
             >
-              Get Started
-              <ArrowRight 
-                size={20} 
-                className="ml-2 group-hover:translate-x-1 transition-transform duration-300" 
-              />
-            </button>
-            
+              Explore providers
+              <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+            </a>
             <a
               href={siteConfig.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-secondary text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 group hover:scale-105 transition-all duration-300 w-full sm:w-auto min-w-[200px]"
+              className="inline-flex min-h-12 items-center justify-center gap-3 border border-white/20 px-5 text-sm font-semibold text-[#e8e5dd] transition-colors duration-200 hover:border-white/50 hover:bg-white/5"
             >
-              <Github 
-                size={20} 
-                className="mr-2 group-hover:rotate-12 transition-transform duration-300" 
-              />
-              View on GitHub
+              <Github className="h-4 w-4" />
+              View source
             </a>
-          </div>
+          </motion.div>
 
-          {/* Scroll indicator */}
-          <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-            <div className="w-6 h-10 border-2 border-gray-300 rounded-full flex justify-center">
-              <div className="w-1 h-3 bg-gray-400 rounded-full mt-2 animate-scroll-indicator" />
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.43 }}
+            className="mt-10 flex items-center gap-3 font-mono text-xs text-[#8d908a]"
+          >
+            <span className="h-px w-8 bg-[#6d706b]" />
+            Perplexity&nbsp; / &nbsp;NVIDIA NIM&nbsp; / &nbsp;OpenRouter
+          </motion.div>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.97, x: 28 }}
+          animate={{ opacity: 1, scale: 1, x: 0 }}
+          transition={{ duration: 0.8, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          className="relative mx-auto w-full max-w-2xl lg:ml-auto"
+        >
+          <div className="absolute -inset-px bg-gradient-to-br from-[#b7ff55]/70 via-white/10 to-transparent" />
+          <div className="relative overflow-hidden bg-[#101216] shadow-[0_30px_90px_rgba(0,0,0,0.42)]">
+            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 font-mono text-[11px] text-[#838781]">
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-[#ff6b55]" />
+                <span className="h-2 w-2 rounded-full bg-[#f4c34d]" />
+                <span className="h-2 w-2 rounded-full bg-[#b7ff55]" />
+              </div>
+              <span>pplx-cli / session-042</span>
+              <Terminal className="h-3.5 w-3.5" />
+            </div>
+
+            <div className="p-5 font-mono text-xs leading-6 sm:p-7 sm:text-sm sm:leading-7">
+              <div className="flex items-center justify-between gap-4 border-b border-dashed border-white/10 pb-5">
+                <div>
+                  <p className="text-[#858a83]">$ install</p>
+                  <p className="mt-1 text-[#f7f3eb]">{installCommand}</p>
+                </div>
+                <CopyButton text={installCommand} variant="ghost" className="text-[#b7ff55] hover:bg-white/10 hover:text-[#d7ff9b]" />
+              </div>
+
+              <div className="mt-6">
+                <p className="text-[#858a83]">$ configure default</p>
+                <p className="mt-1 text-[#f7f3eb]">perplexity setup --provider nvidia</p>
+                <p className="mt-3 text-[#b7ff55]">✓ NVIDIA NIM key stored securely</p>
+              </div>
+
+              <div className="mt-6 border-l border-[#b7ff55] pl-4">
+                <p className="text-[#858a83]">$ ask with an override</p>
+                <p className="mt-1 break-words text-[#f7f3eb]">perplexity ask --provider openrouter --model openrouter/free &quot;Summarize the release&quot;</p>
+                <p className="mt-4 text-[#c5c8c2]">Using provider: <span className="text-[#b7ff55]">OpenRouter</span></p>
+                <p className="text-[#858a83]">Response ready · history saved locally</p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-white/10 px-5 py-4 font-mono text-[10px] uppercase tracking-[0.14em] text-[#858a83] sm:px-7">
+              <span>chat / hosted</span>
+              <span>rag / local</span>
+              <span>history / portable</span>
             </div>
           </div>
-        </div>
+          <div className="absolute -bottom-5 -left-5 hidden border border-[#b7ff55]/40 bg-[#101216] px-4 py-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#b7ff55] sm:block">
+            provider: routed
+          </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -2,20 +2,19 @@
 
 /* CSS Custom Properties for design tokens */
 :root {
-  /* Developer-friendly light theme colors */
-  --primary: #3B82F6;
-  --secondary: #6366F1;
-  --background: #FAFAFA;
-  --surface: #FFFFFF;
-  --text-primary: #111827;
-  --text-secondary: #6B7280;
-  --text-muted: #9CA3AF;
-  --border: #E5E7EB;
-  --code-bg: #F3F4F6;
-  --success: #10B981;
-  --warning: #F59E0B;
-  --error: #EF4444;
-  --info: #3B82F6;
+  --primary: #b7ff55;
+  --secondary: #ff6b55;
+  --background: #f7f3eb;
+  --surface: #ffffff;
+  --text-primary: #121311;
+  --text-secondary: #5b5e57;
+  --text-muted: #777a72;
+  --border: #d7d3ca;
+  --code-bg: #ebe7de;
+  --success: #8fd33c;
+  --warning: #f4c34d;
+  --error: #ff6b55;
+  --info: #b7ff55;
   
   /* Typography */
   --font-heading: 'PT Sans Narrow', sans-serif;
@@ -48,6 +47,36 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #b7ff55;
+  color: #10120d;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+
+.hero-glow-left {
+  background: rgba(183, 255, 85, 0.1);
+}
+
+.hero-glow-right {
+  background: rgba(255, 107, 85, 0.09);
+}
+
+.knowledge-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 5px,
+    rgba(255, 255, 255, 0.018) 6px
+  );
 }
 
 /* Typography utilities */
