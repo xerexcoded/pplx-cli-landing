@@ -1,21 +1,18 @@
 import { Header, Footer } from "@/components/layout";
 import { HeroSection } from "@/components/sections/HeroSection";
-import { FeaturesSection } from "@/components/sections/FeaturesSection";
-import { RAGShowcaseSection } from "@/components/sections/RAGShowcaseSection";
-import { InstallationSection } from "@/components/sections/InstallationSection";
-import { CodeExamplesSection } from "@/components/sections/CodeExamplesSection";
+import { ProvidersSection } from "@/components/sections/ProvidersSection";
+import { KnowledgeSection } from "@/components/sections/KnowledgeSection";
+import { QuickStartSection } from "@/components/sections/QuickStartSection";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#f7f3eb]">
       <Header />
       <main>
         <HeroSection />
-        <FeaturesSection />
-        <RAGShowcaseSection />
-        
-        <InstallationSection />
-        <CodeExamplesSection />
+        <ProvidersSection />
+        <KnowledgeSection />
+        <QuickStartSection />
       </main>
       <Footer />
     </div>

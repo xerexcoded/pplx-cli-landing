@@ -1,6 +1,6 @@
 export const siteConfig = {
   title: "pplx-cli",
-  description: "A powerful command-line interface for Perplexity AI with ultra-fast RAG capabilities",
+  description: "A multi-provider AI CLI for Perplexity, NVIDIA NIM, OpenRouter, and fast local RAG.",
   url: "https://xerexcoded.github.io/pplx-cli-landing",
   githubUrl: "https://github.com/xerexcoded/pplx-cli",
   author: {
@@ -10,10 +10,34 @@ export const siteConfig = {
 };
 
 export const navItems = [
-  { label: "Features", href: "#features" },
-  { label: "Installation", href: "#installation" },
-  { label: "Examples", href: "#examples" },
+  { label: "Providers", href: "#providers" },
+  { label: "Local RAG", href: "#rag" },
+  { label: "Quickstart", href: "#quickstart" },
   { label: "GitHub", href: "https://github.com/xerexcoded/pplx-cli", external: true }
+];
+
+export const providers = [
+  {
+    id: "perplexity",
+    name: "Perplexity",
+    description: "Sonar models with the familiar aliases for fast answers, reasoning, and deep research.",
+    defaultModel: "sonar",
+    modelBehavior: "Use small, large, or huge",
+  },
+  {
+    id: "nvidia",
+    name: "NVIDIA NIM",
+    description: "Route requests to NVIDIA-hosted models while keeping the same concise CLI workflow.",
+    defaultModel: "meta/llama-3.3-70b-instruct",
+    modelBehavior: "Pass a native NVIDIA model ID",
+  },
+  {
+    id: "openrouter",
+    name: "OpenRouter",
+    description: "Reach a broad model catalog through one provider, including the default free route.",
+    defaultModel: "openrouter/free",
+    modelBehavior: "Pass any OpenRouter model slug",
+  },
 ];
 
 export const features = [

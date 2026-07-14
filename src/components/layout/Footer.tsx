@@ -1,8 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { Github, ExternalLink, Heart, Code, BookOpen } from 'lucide-react';
+import { ArrowUpRight, Github } from 'lucide-react';
 import { siteConfig } from '@/data/site-config';
 import { cn } from '@/lib/utils';
 
@@ -11,208 +10,28 @@ interface FooterProps {
 }
 
 export function Footer({ className }: FooterProps) {
-  const currentYear = new Date().getFullYear();
-
-  const footerLinks = {
-    project: [
-      {
-        label: 'GitHub Repository',
-        href: siteConfig.githubUrl,
-        icon: Github,
-        external: true
-      },
-      {
-        label: 'Documentation',
-        href: `${siteConfig.githubUrl}#readme`,
-        icon: BookOpen,
-        external: true
-      },
-      {
-        label: 'Issues & Support',
-        href: `${siteConfig.githubUrl}/issues`,
-        icon: ExternalLink,
-        external: true
-      }
-    ],
-    community: [
-      {
-        label: 'Contribute',
-        href: `${siteConfig.githubUrl}/blob/main/CONTRIBUTING.md`,
-        icon: Code,
-        external: true
-      },
-      {
-        label: 'License',
-        href: `${siteConfig.githubUrl}/blob/main/LICENSE`,
-        icon: ExternalLink,
-        external: true
-      },
-      {
-        label: 'Discussions',
-        href: `${siteConfig.githubUrl}/discussions`,
-        icon: ExternalLink,
-        external: true
-      }
-    ]
-  };
-
   return (
-    <footer className={cn('bg-surface border-t border-border', className)}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-          {/* Brand Section */}
-          <div className="lg:col-span-2">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
-            >
-              <Link
-                href="/"
-                className="flex items-center space-x-2 group mb-4"
-              >
-                <div className="w-8 h-8 bg-gradient-to-tr from-blue-500 via-blue-600 to-cyan-500 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-200 shadow-md">
-                  <span className="text-white font-bold text-sm">P</span>
-                </div>
-                <span className="font-heading text-xl font-bold text-text-primary group-hover:text-primary transition-colors duration-200">
-                  {siteConfig.title}
-                </span>
-              </Link>
-              
-              <p className="text-text-secondary mb-6 max-w-md leading-relaxed">
-                {siteConfig.description}. Built with ❤️ for developers who need lightning-fast semantic search capabilities.
-              </p>
-
-              {/* Social Links */}
-              <div className="flex items-center space-x-4">
-                <Link
-                  href={siteConfig.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(
-                    'inline-flex items-center space-x-2 px-4 py-2 rounded-lg',
-                    'bg-background border border-border hover:border-primary',
-                    'text-text-primary hover:text-primary transition-all duration-200',
-                    'shadow-soft hover:shadow-medium hover:-translate-y-0.5'
-                  )}
-                >
-                  <Github className="w-4 h-4" />
-                  <span className="font-medium">Star on GitHub</span>
-                </Link>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Project Links */}
-          <div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              viewport={{ once: true }}
-            >
-              <h3 className="font-heading text-lg font-semibold text-text-primary mb-4">
-                Project
-              </h3>
-              <ul className="space-y-3">
-                {footerLinks.project.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className={cn(
-                        'inline-flex items-center space-x-2 text-text-secondary',
-                        'hover:text-primary transition-colors duration-200 group'
-                      )}
-                      {...(link.external && { target: '_blank', rel: 'noopener noreferrer' })}
-                    >
-                      <link.icon className="w-4 h-4 group-hover:scale-110 transition-transform duration-200" />
-                      <span>{link.label}</span>
-                      {link.external && (
-                        <ExternalLink className="w-3 h-3 opacity-50" />
-                      )}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          </div>
-
-          {/* Community Links */}
-          <div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              viewport={{ once: true }}
-            >
-              <h3 className="font-heading text-lg font-semibold text-text-primary mb-4">
-                Community
-              </h3>
-              <ul className="space-y-3">
-                {footerLinks.community.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className={cn(
-                        'inline-flex items-center space-x-2 text-text-secondary',
-                        'hover:text-primary transition-colors duration-200 group'
-                      )}
-                      {...(link.external && { target: '_blank', rel: 'noopener noreferrer' })}
-                    >
-                      <link.icon className="w-4 h-4 group-hover:scale-110 transition-transform duration-200" />
-                      <span>{link.label}</span>
-                      {link.external && (
-                        <ExternalLink className="w-3 h-3 opacity-50" />
-                      )}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          </div>
+    <footer className={cn('bg-[#08090d] px-5 py-12 text-[#f7f3eb] sm:px-8 lg:px-12 xl:px-16', className)}>
+      <div className="mx-auto flex max-w-[1320px] flex-col gap-10 border-t border-white/15 pt-10 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <Link href="/" className="group inline-flex items-center gap-3">
+            <span className="flex h-8 w-8 items-center justify-center bg-[#b7ff55] font-mono text-sm font-bold text-[#11130e] transition-transform group-hover:rotate-6">p/</span>
+            <span className="font-heading text-3xl font-bold tracking-[-0.05em]">pplx-cli</span>
+          </Link>
+          <p className="mt-5 max-w-md text-sm leading-6 text-[#93978e]">A command line home for provider-flexible AI chat and fast, private local retrieval.</p>
         </div>
-
-        {/* Bottom Section */}
-        <motion.div
-          className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-border"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          viewport={{ once: true }}
-        >
-          <div className="flex flex-col sm:flex-row items-center justify-between space-y-4 sm:space-y-0">
-            <div className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-4 text-text-secondary text-xs sm:text-sm text-center sm:text-left">
-              <span>© {currentYear} {siteConfig.author.name}</span>
-              <span className="hidden sm:inline">•</span>
-              <span className="flex items-center space-x-1">
-                <span>Made with</span>
-                <Heart className="w-4 h-4 text-red-500 fill-current" />
-                <span>for the developer community</span>
-              </span>
-            </div>
-            
-            <div className="flex items-center space-x-4 sm:space-x-6 text-text-secondary text-xs sm:text-sm">
-              <Link
-                href={`${siteConfig.githubUrl}/blob/main/LICENSE`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-primary transition-colors duration-200"
-              >
-                MIT License
-              </Link>
-              <Link
-                href={`${siteConfig.githubUrl}/releases`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-primary transition-colors duration-200"
-              >
-                Latest Release
-              </Link>
-            </div>
-          </div>
-        </motion.div>
+        <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-[#b9bcb4]">
+          <a href="#providers" className="transition-colors hover:text-[#b7ff55]">Providers</a>
+          <a href="#rag" className="transition-colors hover:text-[#b7ff55]">Local RAG</a>
+          <a href="#quickstart" className="transition-colors hover:text-[#b7ff55]">Quickstart</a>
+          <Link href={siteConfig.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition-colors hover:text-[#b7ff55]">
+            <Github className="h-4 w-4" />
+            GitHub
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
       </div>
+      <div className="mx-auto mt-10 max-w-[1320px] font-mono text-[10px] uppercase tracking-[0.15em] text-[#6f746b]">© {new Date().getFullYear()} pplx-cli team · MIT license</div>
     </footer>
   );
 }
