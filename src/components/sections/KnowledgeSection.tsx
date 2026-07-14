@@ -33,7 +33,7 @@ export function KnowledgeSection() {
           transition={{ duration: 0.6 }}
           className="min-w-0 lg:sticky lg:top-28 lg:self-start"
         >
-          <p className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#b7ff55]">02 / local context</p>
+          <p className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#b7ff55]">03 / local context</p>
           <h2 className="mt-7 max-w-lg font-heading text-[clamp(3.25rem,5.6vw,5.75rem)] font-bold leading-[0.83] tracking-[-0.055em]">
             Your knowledge has a home field advantage.
           </h2>
@@ -41,7 +41,7 @@ export function KnowledgeSection() {
             Hosted model choice and local retrieval are separate on purpose. Use the provider that fits the answer; keep the context you’ve built close.
           </p>
           <a href="#quickstart" className="mt-10 inline-flex items-center gap-3 text-sm font-bold text-[#b7ff55] transition-colors hover:text-[#d6ff9d]">
-            See the three-step setup
+            See the four-step setup
             <ArrowDownRight className="h-4 w-4" />
           </a>
         </motion.div>
